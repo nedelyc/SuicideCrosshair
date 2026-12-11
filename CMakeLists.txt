@@ -33,5 +33,4 @@ target_link_libraries(SuicideCrosshair PRIVATE imgui d3d11 dxgi dwmapi libcmt)
 
 if (MSVC)
     target_link_options(SuicideCrosshair PRIVATE /SUBSYSTEM:WINDOWS /ENTRY:WinMainCRTStartup)
-    target_compile_options(SuicideCrosshair PRIVATE /MT)
 endif()
