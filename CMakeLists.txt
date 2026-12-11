@@ -29,7 +29,7 @@ target_include_directories(imgui PUBLIC
 target_link_libraries(imgui PUBLIC d3d11 dxgi dwmapi)
 
 add_executable(SuicideCrosshair main.cpp)
-target_link_libraries(SuicideCrosshair PRIVATE imgui d3d11 dxgi dwmapi)
+target_link_libraries(SuicideCrosshair PRIVATE imgui d3d11 dxgi dwmapi libcmt)
 
 if (MSVC)
     target_link_options(SuicideCrosshair PRIVATE /SUBSYSTEM:WINDOWS /ENTRY:WinMainCRTStartup)
