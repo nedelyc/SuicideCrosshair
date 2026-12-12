@@ -1,4 +1,4 @@
-// language: C++, file: main.cpp
+// language: C++, file: main.cpp, target: Windows 10/11 x64, MSVC
 #include <windows.h>
 #include <d3d11.h>
 #include <dxgi.h>
