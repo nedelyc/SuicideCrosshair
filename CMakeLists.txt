@@ -4,6 +4,7 @@ project(SuicideCrosshair CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# Скачиваем ImGui с GitHub
 include(FetchContent)
 FetchContent_Declare(
     imgui
@@ -12,6 +13,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(imgui)
 
+# Собираем приложение
 add_executable(SuicideCrosshair 
     main.cpp
     ${imgui_SOURCE_DIR}/imgui.cpp
@@ -22,13 +24,16 @@ add_executable(SuicideCrosshair
     ${imgui_SOURCE_DIR}/backends/imgui_impl_win32.cpp
 )
 
+# Подключаем заголовки
 target_include_directories(SuicideCrosshair PRIVATE
     ${imgui_SOURCE_DIR}
     ${imgui_SOURCE_DIR}/backends
 )
 
+# Линкуем системные библиотеки
 target_link_libraries(SuicideCrosshair PRIVATE d3d11 dxgi dwmapi)
 
+# Настройки MSVC
 if (MSVC)
     target_link_options(SuicideCrosshair PRIVATE /SUBSYSTEM:WINDOWS /ENTRY:WinMainCRTStartup)
 endif()
