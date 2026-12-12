@@ -13,14 +13,22 @@ if %ERRORLEVEL% neq 0 (
 if exist "build" rmdir /s /q build
 mkdir build
 
+:: ВАЖНО: Мы жестко указываем генератор Visual Studio 17 2022.
+:: Если у тебя Visual Studio 2019, замени "Visual Studio 17 2022" на "Visual Studio 16 2019".
 echo [*] Конфигурация...
-cmake -B build -A x64
+cmake -B build -G "Visual Studio 17 2022" -A x64
 if %ERRORLEVEL% neq 0 (
-    echo [!] Ошибка конфигурации. Проверь Visual Studio 2022.
+    echo.
+    echo ===================================================
+    echo [!] ОШИБКА КОНФИГУРАЦИИ.
+    echo 1. Убедись, что установлена Visual Studio 2022.
+    echo 2. При установке отметь компонент "Разработка классических приложений на C++".
+    echo ===================================================
     pause
     exit /b
 )
 
+echo.
 echo [*] Сборка...
 cmake --build build --config Release
 if %ERRORLEVEL% neq 0 (
