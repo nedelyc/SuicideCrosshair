@@ -4,7 +4,6 @@ project(SuicideCrosshair CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Скачиваем ImGui
 include(FetchContent)
 FetchContent_Declare(
     imgui
@@ -13,7 +12,6 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(imgui)
 
-# Собираем приложение
 add_executable(SuicideCrosshair 
     main.cpp
     ${imgui_SOURCE_DIR}/imgui.cpp
