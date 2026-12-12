@@ -1,34 +1,39 @@
-name: Build Crosshair
-on: [push, workflow_dispatch]
-jobs:
-  build:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      
-      - name: Setup MSBuild
-        uses: microsoft/setup-msbuild@v1.3
-        
-      - name: Configure CMake
-        run: cmake -B build -A x64
-        
-      - name: Build
-        run: cmake --build build --config Release
-        
-      # Этот шаг ищет .exe по всей папке build и копирует его в корень
-      - name: Find EXE
-        run: |
-          $exe = Get-ChildItem -Path build -Filter "SuicideCrosshair.exe" -Recurse | Select-Object -First 1
-          if ($exe) {
-            Copy-Item $exe.FullName -Destination .
-            Write-Host "Found and copied: $($exe.FullName)"
-          } else {
-            Write-Error "EXE not found in build directory!"
-            exit 1
-          }
+@echo off
+echo =========================================
+echo   SUICIDE Crosshair Build Script
+echo =========================================
 
-      - name: Upload EXE
-        uses: actions/upload-artifact@v4
-        with:
-          name: SuicideCrosshair
-          path: SuicideCrosshair.exe
+:: 1. Проверка на наличие CMake
+cmake --version >nul 2>&1
+if %ERRORLEVEL% neq 0 (
+    echo [ERROR] CMake not found. Please install it.
+    pause
+    exit /b
+)
+
+:: 2. Конфигурация проекта
+echo [*] Configuring CMake...
+cmake -B build -A x64
+
+:: 3. Сборка
+echo [*] Building Project...
+cmake --build build --config Release
+
+:: 4. Поиск и открытие папки с EXE
+echo [*] Opening output folder...
+if exist "build\Release\SuicideCrosshair.exe" (
+    echo [SUCCESS] Build complete!
+    explorer "build\Release"
+) else (
+    echo [WARNING] Build finished, but EXE not found at standard path.
+    echo Searching for EXE...
+    for /r "build" %%f in (SuicideCrosshair.exe) do (
+        echo [FOUND] %%f
+        explorer "%%~dpf"
+        goto :end
+    )
+    echo [ERROR] EXE not found anywhere in build folder.
+)
+
+:end
+pause
