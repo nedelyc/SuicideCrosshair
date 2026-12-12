@@ -4,6 +4,7 @@ project(SuicideCrosshair CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# 1. Скачиваем ImGui
 include(FetchContent)
 FetchContent_Declare(
     imgui
@@ -12,7 +13,9 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(imgui)
 
-add_library(imgui STATIC
+# 2. Собираем наше приложение (включая файлы ImGui напрямую в него)
+add_executable(SuicideCrosshair 
+    main.cpp
     ${imgui_SOURCE_DIR}/imgui.cpp
     ${imgui_SOURCE_DIR}/imgui_draw.cpp
     ${imgui_SOURCE_DIR}/imgui_tables.cpp
@@ -21,16 +24,16 @@ add_library(imgui STATIC
     ${imgui_SOURCE_DIR}/backends/imgui_impl_win32.cpp
 )
 
-target_include_directories(imgui PUBLIC
+# 3. Указываем пути к заголовкам
+target_include_directories(SuicideCrosshair PRIVATE
     ${imgui_SOURCE_DIR}
     ${imgui_SOURCE_DIR}/backends
 )
 
-target_link_libraries(imgui PUBLIC d3d11 dxgi dwmapi)
+# 4. Линкуем стандартные библиотеки Windows (без /MT, с обычным рантаймом)
+target_link_libraries(SuicideCrosshair PRIVATE d3d11 dxgi dwmapi)
 
-add_executable(SuicideCrosshair main.cpp)
-target_link_libraries(SuicideCrosshair PRIVATE imgui d3d11 dxgi dwmapi libcmt)
-
+# 5. Настройки для MSVC: скрываем консоль
 if (MSVC)
     target_link_options(SuicideCrosshair PRIVATE /SUBSYSTEM:WINDOWS /ENTRY:WinMainCRTStartup)
 endif()
