@@ -11,9 +11,12 @@ jobs:
         run: cmake -B build -A x64
       - name: Build
         run: cmake --build build --config Release
+      - name: Find and Prepare EXE
+        run: |
+          Get-ChildItem -Path build -Filter SuicideCrosshair.exe -Recurse | Copy-Item -Destination .
+
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
           name: SuicideCrosshair
-          path: build/Release/SuicideCrosshair.exe
-          
+          path: SuicideCrosshair.exe
